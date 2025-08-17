@@ -1,0 +1,93 @@
+Animation Strategy
+1. Micro-interactions for Enhanced UX
+-Hover Effects: Subtle scale transforms (hover:scale-105) on buttons and cards to provide immediate visual feedback
+-Transition Durations: Consistent 300ms transitions across all interactive elements for smooth, professional feel
+-Color Transitions: Smooth color changes on hover states to guide user attention
+2. Scroll-Based Animations
+-Navbar Transformation: Dynamic background and text color changes based on scroll position
+-Sticky Navigation: Fixed positioning with smooth opacity and shadow transitions
+-Threshold-Based Triggers: 50px scroll threshold for navbar state changes
+3. Loading & State Transitions
+-Theme Switching: Smooth color transitions when toggling between light/dark modes
+-Mobile Menu: Animated hamburger-to-X icon transformation
+-Card Hover States: Shadow elevation changes for depth perception
+
+Technical Architecture
+1. Component Structure
+ src/
+├── contexts/
+│   └── ThemeContext.jsx          # Global state management
+├── components/
+│   ├── Navbar.jsx               # Responsive navigation
+│   ├── HeroSection.jsx          # Landing section
+│   ├── StaffSection.jsx         # Team showcase
+│   └── ThemeToggle.jsx          # Theme switcher
+├── pages/
+│   └── Home.jsx                 # Main page composition
+└── App.jsx                      # Root with theme provider
+2. State Management
+-React Context: Theme state shared across components
+-Local Storage: Persistent theme preference
+-System Integration: Respects OS dark mode preference
+-Responsive State: Mobile menu state management
+3. Responsive Design Approach
+-Mobile-First: Base styles for mobile, progressive enhancement
+-Breakpoint Strategy:
+   sm: (640px+) - Small tablets
+   md: (768px+) - Medium tablets
+   lg: (1024px+) - Desktops
+   xl: (1280px+) - Large screens
+-Conditional Rendering: Different layouts and content for mobile vs desktop
+4. Performance Optimizations
+-CSS Transitions: Hardware-accelerated transforms and opacity changes
+-Efficient Re-renders: Minimal state updates, optimized context usage
+-Image Optimization: Responsive images with appropriate sizing
+-Lazy Loading: Components load as needed
+
+Design System
+1. Color Palette
+-Light Mode: White backgrounds, gray text, green accents
+-Dark Mode: Gray-900 backgrounds, white text, adjusted green tones
+-Brand Colors: Green-700/800 for primary, yellow-400/500 for CTAs
+2. Typography
+-Responsive Scaling: Text sizes adapt to screen size
+-Hierarchy: Clear heading and body text differentiation
+-Readability: High contrast ratios maintained in both themes
+3. Spacing System
+-Consistent Margins: 4, 6, 8, 12, 16, 20, 24, 28, 32 spacing units
+-Responsive Padding: Adapts to screen size requirements
+-Grid System: CSS Grid for flexible layouts
+
+Accessibility Considerations
+1. Keyboard Navigation
+-Focus States: Visible focus indicators on all interactive elements
+-Tab Order: Logical navigation flow
+-ARIA Labels: Proper labeling for screen readers
+2. Color & Contrast
+-WCAG Compliance: Minimum 4.5:1 contrast ratios
+-Color Independence: Information not conveyed by color alone
+-Dark Mode Support: Maintains accessibility in both themes
+3. Motion Preferences
+-Reduced Motion: Respects user's motion preferences
+-Smooth Transitions: Not jarring or disorienting
+-Performance: 60fps animations where possible
+-Browser Compatibility
+1. Modern CSS Features
+-CSS Grid: Used for responsive layouts
+-Flexbox: Component-level layout
+-CSS Custom Properties: Theme variables
+-Transform & Transitions: Hardware acceleration
+2. Progressive Enhancement
+-Graceful Degradation: Works without JavaScript
+-Feature Detection: Modern browser features with fallbacks
+-Mobile Optimization: Touch-friendly interactions
+-Future Considerations
+1. Scalability
+-Component Library: Reusable components for expansion
+-Theme System: Easy to add new color schemes
+-Animation Library: Consistent animation patterns
+2. Performance
+Code Splitting: Lazy load non-critical components
+-Image Optimization: WebP format, responsive images
+-Bundle Optimization: Tree shaking, minification
+-This technical approach ensures a modern, accessible, and performant hotel website with smooth animations and excellent -user experience across all devices and themes.
